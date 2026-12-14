@@ -30,6 +30,13 @@ var songs=[
 ["My Old Kentucky Home","Stephen Foster, 1853","The sun shines bright in the old Kentucky home,\n'tis summer, the people are gay."],
 ["Battle Hymn of the Republic","Julia Ward Howe, 1862","Mine eyes have seen the glory\nof the coming of the Lord;\nhe is trampling out the vintage\nwhere the grapes of wrath are stored."]];
 var now=new Date();
+var months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var t=document.getElementById("today");
+if(t)t.textContent=days[now.getDay()]+", "+months[now.getMonth()]+" "+now.getDate()+", "+now.getFullYear();
+var issue=Math.floor((now-new Date(2026,11,14))/864e5)+1;
+var ie=document.getElementById("issue");
+if(ie)ie.textContent="Vol. I \u2014 No. "+issue;
 var day=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);
 var aside=document.createElement("aside");
 aside.className="side";
