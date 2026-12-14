@@ -44,7 +44,13 @@ h+='<div class="sidebox"><h3>American Folk Song of the Day</h3><p><b>'+s[0]+'</b
 aside.innerHTML=h;
 var wrap=document.querySelector(".wrap");
 var nav=wrap.querySelector("nav");
-nav.parentNode.insertBefore(aside,nav.nextSibling);
+var footer=wrap.querySelector("footer");
+var layout=document.createElement("div");layout.className="layout";
+var main=document.createElement("main");
+var node=nav.nextSibling;
+while(node&&node!==footer){var next=node.nextSibling;main.appendChild(node);node=next;}
+layout.appendChild(main);layout.appendChild(aside);
+wrap.insertBefore(layout,footer);
 var url="https://api.open-meteo.com/v1/forecast?latitude="+cities.map(function(c){return c[1]}).join(",")+"&longitude="+cities.map(function(c){return c[2]}).join(",")+"&current=temperature_2m,weather_code&temperature_unit=fahrenheit";
 fetch(url).then(function(r){return r.json()}).then(function(d){
   var codes={0:"Clear",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Rain",63:"Rain",65:"Heavy rain",71:"Snow",73:"Snow",75:"Heavy snow",80:"Showers",81:"Showers",82:"Showers",95:"Thunderstorm"};
