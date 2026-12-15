@@ -90,56 +90,56 @@ ja_cite=f"日本新聞『{TITLE_JA}（{PERIOD}）』Haruharu Television Group、
 
 def page(title,body):
     return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} — NSI Repository</title>
+<title>{esc(title)} — NSIリポジトリ</title>
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
 <link rel="stylesheet" href="/style.css"></head><body><div class="wrap">
-<div class="topbar"><span id="today"></span><span>Repository</span><span id="issue"></span></div>
+<div class="topbar"><span id="today"></span><span>リポジトリ</span><span id="issue"></span></div>
 <header><p class="logo"><a href="/"><img src="/logo-wide.svg" alt="Nippon Shimbun International"></a></p>
-<p class="subtitle">Repository</p><p class="ornament">&#9670;</p></header>
-<nav><a href="/">Top</a><a href="/repos/">Repository</a><a href="/nl.html">Nederlands</a><a href="https://nippon-np.haruharutv.jp/">Japanese Edition</a></nav>
+<p class="subtitle">リポジトリ</p><p class="ornament">&#9670;</p></header>
+<nav><a href="/">トップ</a><a href="/repos/">リポジトリ</a><a href="/nl.html">Nederlands</a><a href="https://nippon-np.haruharutv.jp/">日本新聞</a></nav>
 {body}
-<footer><p>NIPPON SHIMBUN INTERNATIONAL (NSI) &middot; REPOSITORY</p></footer></div>
+<footer><p>日本新聞インターナショナル（NSI）リポジトリ</p></footer></div>
 <script src="/side-data.js"></script><script src="/side.js"></script>
 <script src="https://accaii.com/nipponshimbun/analyze.js" async="async"></script>
 </body></html>'''
 
 cite_blocks=""
-for label,text in [("BibTeX",bibtex),("RIS",ris),("APA",apa),("MLA",mla),("Chicago",chicago),("Japanese standard",ja_cite)]:
+for label,text in [("BibTeX",bibtex),("RIS",ris),("APA",apa),("MLA",mla),("Chicago",chicago),("日本語の標準形式",ja_cite)]:
     cite_blocks+=f'<h3>{label}</h3><pre style="white-space:pre-wrap;border:1px solid #000;padding:8px 10px;font-size:12.5px">{esc(text)}</pre>'
 
 toc_html="".join(f'<li>{esc(a["date"])} — <a href="{esc(a.get("link",""))}">{esc(a["title"])}</a></li>' for _,a in arts)
 detail=f'''
 <article>
-<p class="kicker">Monthly Compilation &middot; Vol. 1</p>
+<p class="kicker">月次まとめ &middot; 第1巻</p>
 <h1>{esc(TITLE_JA)}</h1>
-<p class="meta">{esc(TITLE_EN)} &middot; {PERIOD} &middot; {len(arts)} articles</p>
+<p class="meta">{esc(TITLE_EN)} &middot; {PERIOD} &middot; 全{len(arts)}記事</p>
 <table>
-<tr><td><b>Title</b></td><td>{esc(TITLE_JA)}（{PERIOD}）</td></tr>
-<tr><td><b>Author</b></td><td>日本新聞 (Nippon Shimbun)</td></tr>
-<tr><td><b>Publisher</b></td><td>Haruharu Television Group</td></tr>
-<tr><td><b>Published</b></td><td>2026-12-15</td></tr>
-<tr><td><b>Format</b></td><td>ePub 3 ({size:,} bytes)</td></tr>
-<tr><td><b>DOI</b></td><td>To be issued upon Zenodo registration （Zenodo登録後に発行）</td></tr>
-<tr><td><b>Identifier</b></td><td>urn:nippon-shimbun:{BOOK_ID}</td></tr>
+<tr><td><b>書名</b></td><td>{esc(TITLE_JA)}（{PERIOD}）</td></tr>
+<tr><td><b>著者</b></td><td>日本新聞 (Nippon Shimbun)</td></tr>
+<tr><td><b>発行</b></td><td>Haruharu Television Group</td></tr>
+<tr><td><b>発行日</b></td><td>2026-12-15</td></tr>
+<tr><td><b>形式</b></td><td>ePub 3 ({size:,} bytes)</td></tr>
+<tr><td><b>DOI</b></td><td>Zenodo登録後に発行</td></tr>
+<tr><td><b>識別子</b></td><td>urn:nippon-shimbun:{BOOK_ID}</td></tr>
 </table>
-<p><a href="/repos/{EPUB_NAME}"><b>Download ePub</b></a></p>
-<h2>Contents</h2><ol>{toc_html}</ol>
-<h2>How to cite</h2>{cite_blocks}
+<p><a href="/repos/{EPUB_NAME}"><b>ePubをダウンロード</b></a></p>
+<h2>目次</h2><ol>{toc_html}</ol>
+<h2>引用方法</h2>{cite_blocks}
 </article>'''
 open(os.path.join(ROOT,"repos",BOOK_ID+".html"),"w",encoding="utf-8").write(page(TITLE_EN,detail))
 
 index=f'''
 <article>
-<p class="kicker">NSI Repository</p>
-<h1>Repository</h1>
-<p>Monthly compilations of Nippon Shimbun, archived as citable ePub volumes. DOIs are issued through Zenodo upon registration.</p>
+<p class="kicker">NSIリポジトリ</p>
+<h1>リポジトリ</h1>
+<p>日本新聞の月次まとめを、引用可能なePubとして保存するリポジトリです。DOIはZenodo登録時に発行されます。</p>
 <hr>
-<p class="kicker">Monthly Compilation</p>
+<p class="kicker">月次まとめ</p>
 <h2><a href="/repos/{BOOK_ID}.html">{esc(TITLE_JA)}</a></h2>
-<p>{PERIOD} &middot; {len(arts)} articles &middot; ePub 3 &middot; DOI: to be issued upon Zenodo registration</p>
-<p><a href="/repos/{BOOK_ID}.html">Abstract &amp; citation</a> &middot; <a href="/repos/{EPUB_NAME}">Download ePub</a></p>
+<p>{PERIOD} &middot; 全{len(arts)}記事 &middot; ePub 3 &middot; DOI: to be issued upon Zenodo registration</p>
+<p><a href="/repos/{BOOK_ID}.html">書誌情報と引用方法</a> &middot; <a href="/repos/{EPUB_NAME}">ePubをダウンロード</a></p>
 </article>'''
-open(os.path.join(ROOT,"repos","index.html"),"w",encoding="utf-8").write(page("Repository",index))
+open(os.path.join(ROOT,"repos","index.html"),"w",encoding="utf-8").write(page("リポジトリ",index))
 print("pages written")
