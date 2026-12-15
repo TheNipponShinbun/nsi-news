@@ -65,7 +65,7 @@ def page(title, body):
 <nav><a href="/repos/">一覧</a><a href="/">English</a><a href="/nl.html">Nederlands</a><a href="https://nippon-np.haruharutv.jp/">日本新聞</a></nav></div>
 <div class="wrap">
 {body}
-<footer>NSI Repository — 日本新聞の月次まとめを引用可能な形で保存するリポジトリ。DOIはZenodoで発行されています。</footer>
+<footer>NSI Repository — DOI Powered by Zenodo</footer>
 </div>
 <script src="https://accaii.com/nipponshimbun/analyze.js" async="async"></script>
 </body></html>
@@ -194,7 +194,7 @@ def main():
             f'<li>{esc(a["date"])} — <a href="{esc(a.get("link",""))}">{esc(a["title"])}</a></li>'
             for _, a in arts)
         detail = f'''
-<div class="crumb"><a href="/repos/">NSI Repository</a> &gt; 月次まとめ &gt; 第{vol}巻</div>
+<div class="crumb"><a href="/repos/">NSI Repository</a> &gt; <a href="/repos/monthly.html">月次まとめ</a> &gt; 第{vol}巻</div>
 <p class="id">{esc(v["repo_id"])}</p>
 <h1>{esc(title_ja)}</h1>
 <p class="meta">{esc(title_en)} &middot; {period} &middot; 全{len(arts)}記事</p>
@@ -222,14 +222,23 @@ def main():
             f'<span class="meta">日本新聞 (Nippon Shimbun) &middot; {period} &middot; 全{len(arts)}記事 '
             f'&middot; ePub 3 &middot; {doi_meta}</span></li>')
 
-    index = f'''
-<div class="crumb">NSI Repository &gt; 月次まとめ</div>
+    monthly = f'''
+<div class="crumb"><a href="/repos/">NSI Repository</a> &gt; 月次まとめ</div>
 <h1>月次まとめ 一覧</h1>
-<p>日本新聞の月次まとめを、引用可能なePubとして保存するリポジトリです。DOIはZenodoで発行されています。</p>
+<p>日本新聞の月次まとめを、引用可能なePubとして保存するリポジトリです。DOIはZenodoで発行されています。論文などで公的に引用可能な文献です。DOIを通じて恒久的に可用です。</p>
 <ul class="list">{''.join(rows)}</ul>
 '''
+    with open(os.path.join(out_dir, "monthly.html"), "w", encoding="utf-8") as f:
+        f.write(page("月次まとめ一覧", monthly))
+    portal = f'''
+<div class="crumb">NSI Repository</div>
+<h1>NSI Repository</h1>
+<p>日本新聞インターナショナル（NSI）の出版物を、引用可能な形で保存するリポジトリです。論文などで公的に引用可能な文献です。DOIを通じて恒久的に可用です。</p>
+<h2>コレクション</h2>
+<ul class="list"><li><span class="title"><a href="/repos/monthly.html">月次まとめ</a></span><br><span class="meta">日本新聞の月次まとめ ePub &middot; 全{len(rows)}巻</span></li></ul>
+'''
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
-        f.write(page("リポジトリ一覧", index))
+        f.write(page("トップポータル", portal))
     print("pages written to", out_dir)
 
 if __name__ == "__main__":
