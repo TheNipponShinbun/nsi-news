@@ -1,5 +1,6 @@
 [build]
   publish = "."
+  command = "base64 -d repos/nippon-shimbun-monthly-vol-1.epub.b64 > repos/nippon-shimbun-monthly-vol-1.epub"
 
 [[headers]]
   for = "/*"
