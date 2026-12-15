@@ -11,9 +11,12 @@ English edition of Nippon Shimbun. Static site, no build step.
 
 - `/repos/` lists monthly compilations of Nippon Shimbun as citable ePub 3 volumes,
   each with a detail page (bibliographic data, contents, BibTeX/RIS/APA/MLA/Chicago/Japanese citations).
-- Build: `python3 tools/build_repos.py` (reads `~/workspace/nippon-garake/cache.json`).
+- Volumes are declared in `tools/volumes.json` (period, published date, DOI).
+  Build: `python3 tools/build_repos.py` (reads `~/workspace/nippon-garake/cache.json`).
   The ePub binary travels as `repos/*.epub.b64` (UTF-8 push constraint) and is decoded
   by the Netlify build command in `netlify.toml`.
-- DOI: register the volume on Zenodo with `tools/zenodo_upload.py`
-  (needs a Zenodo account and a personal access token in `ZENODO_TOKEN`;
-  see the script docstring). After publishing, add the DOI to the volume page.
+  A volume with a DOI is never rebuilt — its ePub bytes are the ones deposited
+  on Zenodo; only its pages/citations are regenerated.
+- DOI: register a new volume on Zenodo with `tools/zenodo_upload.py`
+  (token in `private/zenodo-token.txt`, 0600, or `ZENODO_TOKEN`).
+  After publishing, put the DOI in `tools/volumes.json` and rerun the build.

@@ -34,6 +34,10 @@ def main():
     args = ap.parse_args()
     token = os.environ.get("ZENODO_TOKEN")
     if not token:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "private", "zenodo-token.txt")
+        if os.path.exists(p):
+            token = open(p).read().strip() or None
+    if not token:
         sys.exit("Set ZENODO_TOKEN (see docstring).")
     base = "https://sandbox.zenodo.org" if args.sandbox else "https://zenodo.org"
     dep = call(base, token, "POST", "/api/deposit/depositions", {})
